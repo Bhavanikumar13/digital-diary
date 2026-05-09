@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign Up - Digital Diary{% endblock %}
+
+{% block content %}
+<div class="glass-panel fade-in stagger-2" style="max-width: 450px; margin: 2rem auto;">
+    <h2 style="text-align: center; margin-bottom: 2rem;">Create Account</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="form-group">
+                <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                    <div style="color: var(--danger-color); font-size: 0.8rem; margin-top: 0.25rem;">
+                        {{ field.errors|striptags }}
+                    </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Sign Up</button>
+    </form>
+    <p style="text-align: center; margin-top: 1.5rem; font-size: 0.875rem;">
+        Already have an account? <a href="{% url 'login' %}">Login</a>
+    </p>
+</div>
+
+<script>
+    // Add form-control class to django form fields
+    document.querySelectorAll('input').forEach(input => {
+        if(input.type !== 'hidden' && input.type !== 'submit') {
+            input.classList.add('form-control');
+        }
+    });
+</script>
+{% endblock %}
